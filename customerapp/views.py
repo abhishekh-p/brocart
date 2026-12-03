@@ -127,12 +127,12 @@ def log_in(request):
         password = request.POST.get('password')
 
         user = authenticate(request,username=user_name, password=password)
-        admin_user=authenticate(request,username=user_name,password=password)
+        
 
         
 
-        if admin_user is not None and admin_user.is_staff:
-            login(request, admin_user)
+        if user is not None and user.is_staff:
+            login(request, user)
             return redirect('admin_home')
         if user is not None:
             login(request,user)
